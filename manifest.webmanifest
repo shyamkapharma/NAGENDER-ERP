@@ -1,0 +1,13 @@
+{
+  "id": "./",
+  "name": "NAGENDER ERP",
+  "short_name": "NAGENDER ERP",
+  "description": "Mobile offline-first ERP prototype",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f6fb",
+  "theme_color": "#14243a",
+  "icons": []
+}

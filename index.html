@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14243a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest">
+<title>NAGENDER ERP</title>
+<style>
+:root{--navy:#14243a;--blue:#2563eb;--bg:#f3f6fb;--line:#e3e9f2;--muted:#64748b;--green:#15803d}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 "Segoe UI",Arial,sans-serif;background:var(--bg);color:#172033}
+header{background:var(--navy);color:white;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:800;letter-spacing:.5px}.brand small{display:block;font-size:11px;font-weight:400;color:#cbd5e1;letter-spacing:1px}
+header button{background:#fff;color:var(--navy);border:0;border-radius:8px;padding:9px 12px;font-weight:700}
+.layout{display:flex;min-height:calc(100vh - 66px)}aside{width:220px;background:#fff;border-right:1px solid var(--line);padding:14px 10px}
+nav button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:11px 12px;border-radius:8px;margin:3px 0;color:#334155;cursor:pointer;font-weight:600}
+nav button.active,nav button:hover{background:#eaf1ff;color:#1d4ed8}
+main{padding:22px;flex:1;min-width:0;max-width:1400px;margin:auto;width:100%}
+h1{font-size:24px;margin:0 0 5px}.sub{color:var(--muted);margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}
+.card,.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:16px}
+.metric{font-size:24px;font-weight:800;margin-top:5px}.muted{color:var(--muted);font-size:12px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+button,.btn{cursor:pointer}.primary{background:var(--blue);color:white;border:0;border-radius:8px;padding:10px 14px;font-weight:700}
+.secondary{background:white;color:#243247;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-weight:600}
+.danger{background:#fff1f2;color:#be123c;border:1px solid #fecdd3;border-radius:7px;padding:6px 9px}
+input,select,textarea{font:inherit;padding:10px;border:1px solid #cbd5e1;border-radius:8px;width:100%;background:#fff}
+input:focus,select:focus{outline:2px solid #bfdbfe;border-color:#60a5fa}
+.search{max-width:280px}.tablewrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#f8fafc;color:#475569;font-size:12px}
+.empty{text-align:center;color:var(--muted);padding:30px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;font-weight:600;font-size:12px;margin:0 0 5px;color:#475569}
+.modal{position:fixed;inset:0;background:#0f172a88;display:none;align-items:center;justify-content:center;padding:15px;z-index:5}.modal.show{display:flex}
+.dialog{background:white;border-radius:14px;padding:20px;width:min(620px,100%);max-height:90vh;overflow:auto}.dialog h2{margin:0 0 15px}.dialogfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.notice{padding:11px 13px;border-radius:8px;background:#eff6ff;color:#1e40af;margin:12px 0;font-size:13px}
+.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#dcfce7;color:#166534;font-size:11px;font-weight:700}
+footer{color:#94a3b8;font-size:11px;padding:20px;text-align:center}
+#invoicePaper{background:#fff;color:#111;padding:18px;border:1px solid #dbe2ea;border-radius:8px;max-width:900px;margin:12px auto}
+.invhead{display:flex;justify-content:space-between;gap:15px;border-bottom:2px solid #222;padding-bottom:12px;margin-bottom:12px}
+.invtitle{text-align:center;font-size:20px;font-weight:800;margin:12px 0}
+.invtable{width:100%;min-width:0;border-collapse:collapse}.invtable th,.invtable td{border:1px solid #777;padding:7px;font-size:12px;color:#111}.invtable th{background:#f1f1f1}
+.invmeta{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px}.invtotal{margin-left:auto;width:min(320px,100%);margin-top:12px}
+@media print{
+  @page{margin:10mm}
+  body{background:#fff!important}
+  body *{visibility:hidden!important}
+  #invoicePaper,#invoicePaper *{visibility:visible!important}
+  #invoicePaper{position:absolute;left:0;top:0;width:100%;max-width:none;margin:0;border:0;border-radius:0;padding:0}
+  body.print-a4 @page{size:A4 portrait}
+  body.print-a5 @page{size:A5 portrait}
+  .no-print{display:none!important}
+}
+@media(max-width:720px){
+header{padding:12px;position:sticky;top:0;z-index:3}
+aside{position:sticky;top:62px;z-index:2}
+nav button{padding:10px;font-size:12px}
+main{padding:12px}
+.toolbar>*{max-width:100%}
+#invoicePaper{padding:10px;overflow-x:auto}
+.layout{display:block}aside{width:100%;padding:8px;border-right:0;border-bottom:1px solid var(--line)}nav{display:flex;overflow:auto}nav button{white-space:nowrap;width:auto}.formgrid{grid-template-columns:1fr}main{padding:14px}.brand{font-size:19px}}
+</style></head>
+<body>
+<header><div class="brand">NAGENDER ERP<small>BILLING • INVENTORY • GST • ACCOUNTING</small></div><div><span class="pill">OFFLINE DEMO</span> <button onclick="backup()">Backup</button> <button onclick="document.getElementById('restoreFile').click()">Restore</button><input id="restoreFile" type="file" accept=".json" hidden onchange="restoreData(event)"></div></header>
+<div class="layout"><aside><nav id="nav">
+<button class="active" data-page="dashboard">▦ Dashboard</button>
+<button data-page="company">▣ Company</button>
+<button data-page="parties">♙ Party Master</button>
+<button data-page="items">▤ Item Master</button>
+<button data-page="stock">▥ Stock Summary</button>
+<button data-page="gst">₹ GST Setup</button>\n<button data-page="invoice">▧ Sales Invoice</button>\n<button data-page="invoiceHistory">▤ Invoice History</button>
+</nav></aside><main id="app"></main></div>
+<footer>NAGENDER ERP • Phase 2 clickable offline prototype • Sample/demo data only</footer>
+<div class="modal" id="modal"><div class="dialog"><h2 id="modalTitle"></h2><form id="editForm"><div class="formgrid" id="formFields"></div><div class="dialogfoot"><button type="button" class="secondary" onclick="closeModal()">Cancel</button><button class="primary" type="submit">Save</button></div></form></div></div>
+<script>
+const KEY='nagender_erp_phase2';
+const initial={company:{name:'NAGENDER ERP Demo Company',gstin:'',state:'West Bengal',fy:'2026-27',address:'Asansol, West Bengal'},parties:[],items:[],invoices:[],taxes:[{name:'GST 0%',rate:0},{name:'GST 5%',rate:5},{name:'GST 12%',rate:12},{name:'GST 18%',rate:18},{name:'GST 28%',rate:28}]};
+let db=load(),page='dashboard',editing=null; db.invoices=db.invoices||[];
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||structuredClone(initial)}catch(e){return JSON.parse(JSON.stringify(initial))}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{page=b.dataset.page;document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x===b));render()});
+function render(){const el=document.getElementById('app');if(page==='dashboard')el.innerHTML=dashboard();if(page==='company')el.innerHTML=companyPage();if(page==='parties')el.innerHTML=partiesPage();if(page==='items')el.innerHTML=itemsPage();if(page==='stock')el.innerHTML=stockPage();if(page==='gst')el.innerHTML=gstPage();if(page==='invoice'){el.innerHTML=invoicePage();addInvoiceRow()}if(page==='invoiceHistory')el.innerHTML=invoiceHistoryPage();bindPage()}
+function dashboard(){return `<h1>Dashboard</h1><div class="sub">आपके व्यापार का शुरुआती कंट्रोल पैनल</div><div class="cards">
+<div class="card"><div class="muted">Company</div><div class="metric" style="font-size:18px">${esc(db.company.name||'Not set')}</div><div class="muted">Financial Year ${esc(db.company.fy||'')}</div></div>
+<div class="card"><div class="muted">Total Parties</div><div class="metric">${db.parties.length}</div></div><div class="card"><div class="muted">Total Items</div><div class="metric">${db.items.length}</div></div><div class="card"><div class="muted">GST Slabs</div><div class="metric">${db.taxes.length}</div></div></div>
+<div class="panel"><h3>शुरुआत कैसे करें?</h3><ol><li>Company में अपनी फर्म का नाम, GSTIN और पता भरें।</li><li>Party Master में ग्राहक और सप्लायर जोड़ें।</li><li>Item Master में सामान, HSN, GST और शुरुआती स्टॉक जोड़ें।</li><li>Backup बटन से समय-समय पर डेटा सुरक्षित रखें।</li></ol><div class="notice">यह अभी Masters और GST Setup का offline prototype है। इसमें अभी वास्तविक GST Return filing, invoice posting या cloud sync सक्रिय नहीं है।</div></div>`}
+function companyPage(){return `<h1>Company Master</h1><div class="sub">अपनी कंपनी की जानकारी सेव करें</div><div class="panel"><form id="companyForm"><div class="formgrid">
+${field('Company Name','name',db.company.name,'text',true)}${field('GSTIN','gstin',db.company.gstin)}${field('State','state',db.company.state)}${field('Financial Year','fy',db.company.fy)}<div class="field" style="grid-column:1/-1"><label>Address</label><input name="address" value="${esc(db.company.address)}"></div></div><div class="toolbar"><button class="primary">Save Company</button></div></form></div>`}
+function field(label,name,value='',type='text',required=false){return `<div class="field"><label>${label}${required?' *':''}</label><input name="${name}" type="${type}" value="${esc(value)}" ${required?'required':''}></div>`}
+function partiesPage(){return `<h1>Party Master</h1><div class="sub">Customer और Supplier रिकॉर्ड</div><div class="toolbar"><button class="primary" onclick="openParty()">+ Add Party</button><input class="search" id="partySearch" placeholder="Search party name / GSTIN"><button class="secondary" onclick="exportCSV('parties')">Export CSV</button></div><div class="tablewrap"><table><thead><tr><th>Name</th><th>Type</th><th>GSTIN</th><th>State</th><th>Phone</th><th>Opening Balance</th><th>Action</th></tr></thead><tbody id="partyRows">${partyRows(db.parties)}</tbody></table></div>`}
+function partyRows(arr){return arr.length?arr.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.type)}</td><td>${esc(p.gstin||'-')}</td><td>${esc(p.state||'-')}</td><td>${esc(p.phone||'-')}</td><td>₹${Number(p.balance||0).toFixed(2)} ${esc(p.balanceType||'')}</td><td><button class="secondary" onclick="editParty('${p.id}')">Edit</button> <button class="danger" onclick="del('parties','${p.id}')">Delete</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">अभी कोई Party नहीं है। Add Party पर क्लिक करें।</td></tr>'}
+function itemsPage(){return `<h1>Item Master</h1><div class="sub">Product, HSN, GST, MRP और stock details</div><div class="toolbar"><button class="primary" onclick="openItem()">+ Add Item</button><input class="search" id="itemSearch" placeholder="Search item / HSN / barcode"><button class="secondary" onclick="exportCSV('items')">Export CSV</button></div><div class="tablewrap"><table><thead><tr><th>Item</th><th>SKU</th><th>HSN</th><th>GST %</th><th>Unit</th><th>MRP</th><th>Opening Stock</th><th>Action</th></tr></thead><tbody id="itemRows">${itemRows(db.items)}</tbody></table></div>`}
+function itemRows(arr){return arr.length?arr.map(i=>`<tr><td>${esc(i.name)}</td><td>${esc(i.sku||'-')}</td><td>${esc(i.hsn||'-')}</td><td>${esc(i.gst||0)}%</td><td>${esc(i.unit||'PCS')}</td><td>₹${Number(i.mrp||0).toFixed(2)}</td><td>${Number(i.stock||0)}</td><td><button class="secondary" onclick="editItem('${i.id}')">Edit</button> <button class="danger" onclick="del('items','${i.id}')">Delete</button></td></tr>`).join(''):'<tr><td colspan="8" class="empty">अभी कोई Item नहीं है। Add Item पर क्लिक करें।</td></tr>'}
+function stockPage(){let rows=db.items.map(i=>`<tr><td>${esc(i.name)}</td><td>${esc(i.sku||'-')}</td><td>${Number(i.stock||0)} ${esc(i.unit||'PCS')}</td><td>${Number(i.min||0)}</td><td>${Number(i.stock||0)<=Number(i.min||0)?'<span style="color:#b45309;font-weight:700">Low Stock</span>':'OK'}</td></tr>`).join('');return `<h1>Stock Summary</h1><div class="sub">Item Master में दर्ज शुरुआती स्टॉक का सारांश</div><div class="tablewrap"><table><thead><tr><th>Item</th><th>SKU</th><th>Current Stock</th><th>Minimum Stock</th><th>Status</th></tr></thead><tbody>${rows||'<tr><td colspan="5" class="empty">पहले Item Master में सामान जोड़ें।</td></tr>'}</tbody></table></div>`}
+function gstPage(){return `<h1>GST Setup</h1><div class="sub">प्रारंभिक GST slabs — कंपनी की जरूरत के अनुसार बदलें</div><div class="panel"><div class="toolbar"><button class="primary" onclick="addTax()">+ Add GST Slab</button></div><div class="tablewrap"><table><thead><tr><th>Tax Name</th><th>GST Rate</th><th>Action</th></tr></thead><tbody>${db.taxes.map((t,i)=>`<tr><td>${esc(t.name)}</td><td>${t.rate}%</td><td><button class="danger" onclick="db.taxes.splice(${i},1);save();render()">Delete</button></td></tr>`).join('')}</tbody></table></div><div class="notice">GST rate केवल Item Master में लागू करने के लिए setup है। वास्तविक tax calculation और GST return exports अगले development चरण में जोड़े जाएंगे।</div></div>`}
+
+function invoicePage(){return `<h1>Sales Invoice</h1><div class="sub">Basic invoice entry and A4 / A5 print preview</div>
+<div class="panel no-print"><div class="formgrid">
+<div class="field"><label>Invoice Number</label><input id="invNo" value="INV-001"></div>
+<div class="field"><label>Invoice Date</label><input id="invDate" type="date" value="${new Date().toISOString().slice(0,10)}"></div>
+<div class="field"><label>Customer Name</label><input id="invCustomer" placeholder="Customer / Party Name"></div>
+<div class="field"><label>Customer GSTIN</label><input id="invGstin" placeholder="15 character GSTIN"></div>
+<div class="field"><label>Customer State</label><input id="invState" value="West Bengal"></div>
+<div class="field"><label>Place of Supply State Code (2 digits)</label><input id="invStateCode" placeholder="19 for West Bengal" maxlength="2"></div>
+</div>
+<div class="toolbar"><button class="secondary" onclick="addInvoiceRow()">+ Add Item Row</button> <button class="secondary" onclick="saveInvoice()">Save Draft</button><label style="font-weight:600">Print size</label><select id="paperSize" style="width:120px"><option value="A4">A4</option><option value="A5">A5</option></select><button class="primary" onclick="prepareInvoicePrint()">Print Invoice</button></div>
+<div class="tablewrap"><table><thead><tr><th>Item</th><th>HSN</th><th>Qty</th><th>Rate</th><th>GST %</th><th>Amount</th><th></th></tr></thead><tbody id="invRows"></tbody></table></div>
+<div class="toolbar"><span class="muted">GST split is determined using seller and customer state. Enter the company state in Company Master.</span></div></div>
+<div id="invoicePaper"><div class="invhead"><div><b id="pCompany">${esc(db.company.name||'NAGENDER ERP')}</b><div>${esc(db.company.address||'')}</div><div>GSTIN: ${esc(db.company.gstin||'')}</div></div><div style="text-align:right"><b>TAX INVOICE</b><div>Invoice: <span id="pNo">INV-001</span></div><div>Date: <span id="pDate"></span></div></div></div>
+<div class="invmeta"><div><b>Bill To</b><div id="pCustomer">Customer Name</div><div id="pGstin"></div><div id="pState"></div></div><div><b>Place of Supply</b><div id="pSupply">-</div></div></div>
+<div class="invtitle">TAX INVOICE</div><table class="invtable"><thead><tr><th>#</th><th>Item Description</th><th>HSN</th><th>Qty</th><th>Rate</th><th>Taxable</th><th>GST</th><th>Total</th></tr></thead><tbody id="pLines"><tr><td colspan="8">No items</td></tr></tbody></table>
+<div class="invtotal"><table class="invtable"><tbody><tr><td>Taxable Value</td><td id="pTaxable" style="text-align:right">₹0.00</td></tr><tr><td>CGST</td><td id="pCgst" style="text-align:right">₹0.00</td></tr><tr><td>SGST</td><td id="pSgst" style="text-align:right">₹0.00</td></tr><tr><td>IGST</td><td id="pIgst" style="text-align:right">₹0.00</td></tr><tr><th>Grand Total</th><th id="pGrand" style="text-align:right">₹0.00</th></tr></tbody></table></div>
+<div style="display:flex;justify-content:space-between;margin-top:35px;font-size:12px"><div>Customer Signature</div><div>For ${esc(db.company.name||'Company')}<br><br>Authorised Signatory</div></div></div>
+<div class="notice no-print">Prototype note: this is a basic print layout demonstration. Invoice posting, stock deduction, voucher accounting, invoice numbering controls and GST-compliant production validation are not yet enabled.</div>`;
+}
+function addInvoiceRow(){let body=document.getElementById('invRows');let tr=document.createElement('tr');tr.innerHTML=`<td><input class="ir-name" placeholder="Item name"></td><td><input class="ir-hsn" placeholder="HSN" style="width:85px"></td><td><input class="ir-qty" type="number" min="0" step="0.001" value="1" style="width:75px"></td><td><input class="ir-rate" type="number" min="0" step="0.01" value="0" style="width:90px"></td><td><input class="ir-gst" type="number" min="0" max="100" step="0.01" value="18" style="width:75px"></td><td class="ir-amount">₹0.00</td><td><button class="danger" onclick="this.closest('tr').remove();calcInvoice()">×</button></td>`;body.appendChild(tr);tr.querySelectorAll('input').forEach(x=>x.oninput=calcInvoice);calcInvoice()}
+function calcInvoice(){let rows=[...document.querySelectorAll('#invRows tr')],taxable=0,cgst=0,sgst=0,igst=0,lines=[];let sellerState=(db.company.state||'').trim().toLowerCase(),buyerState=(document.getElementById('invState')?.value||'').trim().toLowerCase(),intra=sellerState===buyerState;
+rows.forEach((r,i)=>{let name=r.querySelector('.ir-name').value,hsn=r.querySelector('.ir-hsn').value,q=Number(r.querySelector('.ir-qty').value||0),rate=Number(r.querySelector('.ir-rate').value||0),gst=Number(r.querySelector('.ir-gst').value||0),base=q*rate,tax=base*gst/100,total=base+tax;taxable+=base;if(intra){cgst+=tax/2;sgst+=tax/2}else igst+=tax;r.querySelector('.ir-amount').textContent='₹'+total.toFixed(2);lines.push(`<tr><td>${i+1}</td><td>${esc(name)}</td><td>${esc(hsn)}</td><td>${q}</td><td>₹${rate.toFixed(2)}</td><td>₹${base.toFixed(2)}</td><td>${gst}%</td><td>₹${total.toFixed(2)}</td></tr>`)});
+let set=(id,v)=>{let e=document.getElementById(id);if(e)e.textContent=v};set('pLines',null);document.getElementById('pLines').innerHTML=lines.join('')||'<tr><td colspan="8">No items</td></tr>';set('pTaxable','₹'+taxable.toFixed(2));set('pCgst','₹'+cgst.toFixed(2));set('pSgst','₹'+sgst.toFixed(2));set('pIgst','₹'+igst.toFixed(2));set('pGrand','₹'+(taxable+cgst+sgst+igst).toFixed(2))}
+function prepareInvoicePrint(){let v=id=>document.getElementById(id)?.value||'';document.getElementById('pNo').textContent=v('invNo');document.getElementById('pDate').textContent=v('invDate');document.getElementById('pCustomer').textContent=v('invCustomer');document.getElementById('pGstin').textContent='GSTIN: '+v('invGstin');document.getElementById('pState').textContent='State: '+v('invState');document.getElementById('pSupply').textContent=v('invState');calcInvoice();document.body.classList.remove('print-a4','print-a5');document.body.classList.add(v('paperSize')==='A5'?'print-a5':'print-a4');window.print()}
+
+
+function saveInvoice(){
+  const v=id=>document.getElementById(id)?.value||'';
+  const rows=[...document.querySelectorAll('#invRows tr')].map(r=>({
+    name:r.querySelector('.ir-name').value,hsn:r.querySelector('.ir-hsn').value,
+    qty:Number(r.querySelector('.ir-qty').value||0),rate:Number(r.querySelector('.ir-rate').value||0),
+    gst:Number(r.querySelector('.ir-gst').value||0)
+  })).filter(r=>r.name && r.qty>0);
+  if(!v('invNo').trim()){alert('Invoice number भरें');return}
+  if(!rows.length){alert('कम से कम एक item name और quantity भरें');return}
+  const taxable=rows.reduce((s,r)=>s+r.qty*r.rate,0);
+  const tax=rows.reduce((s,r)=>s+r.qty*r.rate*r.gst/100,0);
+  const inv={id:crypto.randomUUID(),no:v('invNo'),date:v('invDate'),customer:v('invCustomer'),
+    gstin:v('invGstin'),state:v('invState'),rows,taxable,total:taxable+tax,status:'DRAFT',
+    savedAt:new Date().toISOString()};
+  const existing=db.invoices.findIndex(x=>x.no===inv.no);
+  if(existing>=0){if(!confirm('इस invoice number का draft मौजूद है। Replace करें?'))return;db.invoices[existing]=inv}
+  else db.invoices.push(inv);
+  save();alert('Invoice draft इस मोबाइल/ब्राउज़र में सेव हो गया।'); 
+}
+function invoiceHistoryPage(){
+  const rows=(db.invoices||[]).map(x=>`<tr><td>${esc(x.no)}</td><td>${esc(x.date)}</td><td>${esc(x.customer||'-')}</td><td>₹${Number(x.total||0).toFixed(2)}</td><td><span class="pill">DRAFT</span></td></tr>`).join('');
+  return `<h1>Invoice History</h1><div class="sub">इस डिवाइस पर सेव किए गए Draft invoices</div>
+  <div class="toolbar"><button class="primary" onclick="page='invoice';render()">+ New Invoice</button>
+  <button class="secondary" onclick="exportInvoices()">Export CSV</button></div>
+  <div class="tablewrap"><table><thead><tr><th>Invoice No.</th><th>Date</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead><tbody>${rows||'<tr><td colspan="5" class="empty">अभी कोई Draft invoice सेव नहीं है।</td></tr>'}</tbody></table></div>
+  <div class="notice">ये केवल local draft records हैं। अभी invoice posting, stock deduction, accounting entries और GST filing नहीं होती।</div>`;
+}
+function exportInvoices(){
+  const arr=db.invoices||[];if(!arr.length){alert('कोई invoice draft नहीं है');return}
+  const cols=['no','date','customer','gstin','state','taxable','total','status'];
+  const csv=[cols.join(','),...arr.map(x=>cols.map(k=>'"'+String(x[k]??'').replace(/"/g,'""')+'"').join(','))].join('\\r\\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='NAGENDER_INVOICE_DRAFTS.csv';a.click();URL.revokeObjectURL(a.href)
+}
+
+function bindPage(){let cf=document.getElementById('companyForm');if(cf)cf.onsubmit=e=>{e.preventDefault();db.company=Object.fromEntries(new FormData(cf));save();render();alert('Company details saved')};
+let ps=document.getElementById('partySearch');if(ps)ps.oninput=()=>document.getElementById('partyRows').innerHTML=partyRows(db.parties.filter(p=>(p.name+' '+p.gstin).toLowerCase().includes(ps.value.toLowerCase())));
+let is=document.getElementById('itemSearch');if(is)is.oninput=()=>document.getElementById('itemRows').innerHTML=itemRows(db.items.filter(p=>(p.name+' '+p.hsn+' '+p.sku+' '+p.barcode).toLowerCase().includes(is.value.toLowerCase())))}
+function openModal(title,fields,record,onSave){editing=onSave;document.getElementById('modalTitle').textContent=title;document.getElementById('formFields').innerHTML=fields.map(f=>`<div class="field"><label>${f.label}${f.required?' *':''}</label>${f.options?`<select name="${f.name}">${f.options.map(o=>`<option ${String(record?.[f.name]??f.default)===String(o)?'selected':''}>${o}</option>`).join('')}</select>`:`<input name="${f.name}" type="${f.type||'text'}" value="${esc(record?.[f.name]??f.default??'')}" ${f.required?'required':''} ${f.step?'step="'+f.step+'"':''}>`}</div>`).join('');document.getElementById('modal').classList.add('show');document.getElementById('editForm').onsubmit=e=>{e.preventDefault();let data=Object.fromEntries(new FormData(e.target));editing(data);closeModal();save();render()}}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function openParty(rec){openModal(rec?'Edit Party':'Add Party',[{label:'Party Name',name:'name',required:true},{label:'Party Type',name:'type',options:['CUSTOMER','SUPPLIER','BOTH']},{label:'GSTIN',name:'gstin'},{label:'State',name:'state',default:'West Bengal'},{label:'Phone',name:'phone'},{label:'Opening Balance',name:'balance',type:'number',default:'0',step:'0.01'},{label:'Balance Type',name:'balanceType',options:['DR','CR']}],rec,d=>{if(rec)Object.assign(rec,d);else db.parties.push({id:crypto.randomUUID(),...d})})}
+function editParty(id){openParty(db.parties.find(x=>x.id===id))}
+function openItem(rec){openModal(rec?'Edit Item':'Add Item',[{label:'Item Name',name:'name',required:true},{label:'SKU / Code',name:'sku'},{label:'HSN / SAC',name:'hsn'},{label:'GST %',name:'gst',type:'number',default:'18',step:'0.01'},{label:'Unit',name:'unit',default:'PCS'},{label:'Barcode',name:'barcode'},{label:'MRP',name:'mrp',type:'number',default:'0',step:'0.01'},{label:'Sale Rate',name:'rate',type:'number',default:'0',step:'0.01'},{label:'Opening Stock',name:'stock',type:'number',default:'0',step:'0.001'},{label:'Minimum Stock',name:'min',type:'number',default:'0',step:'0.001'}],rec,d=>{if(rec)Object.assign(rec,d);else db.items.push({id:crypto.randomUUID(),...d})})}
+function editItem(id){openItem(db.items.find(x=>x.id===id))}
+function del(kind,id){if(confirm('क्या आप इसे Delete करना चाहते हैं?')){db[kind]=db[kind].filter(x=>x.id!==id);save();render()}}
+function addTax(){let n=prompt('GST slab का नाम?','GST 18%');if(!n)return;let r=Number(prompt('GST rate (%)','18'));if(!Number.isFinite(r)||r<0||r>100){alert('GST rate 0 से 100 के बीच होना चाहिए');return}db.taxes.push({name:n,rate:r});save();render()}
+function backup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='NAGENDER_ERP_Backup.json';a.click();URL.revokeObjectURL(a.href)}
+function restoreData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.company||!Array.isArray(x.parties)||!Array.isArray(x.items))throw Error();db=x;save();render();alert('Backup restored')}catch(err){alert('Invalid NAGENDER ERP backup file')}};r.readAsText(f)}
+function exportCSV(kind){let arr=db[kind];if(!arr.length){alert('Export करने के लिए data नहीं है');return}let keys=Object.keys(arr[0]),csv=[keys.join(','),...arr.map(o=>keys.map(k=>'"'+String(o[k]??'').replace(/"/g,'""')+'"').join(','))].join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='NAGENDER_'+kind.toUpperCase()+'.csv';a.click();URL.revokeObjectURL(a.href)}
+render();
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script></body></html>
